@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/install.sh", "destination": "/install.sh" },
+    { "source": "/api/(.*)", "destination": "/api/$1" }
+  ]
+}

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVE Code — AI Coding Assistant That Never Sees Your Code</title>
+  <meta name="description" content="EVE Code is a privacy-first AI coding assistant. Runs 100% locally. Your code never leaves your machine.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #e0e0e0; }
+
+    /* Nav */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; border-bottom: 1px solid #1e1e1e; }
+    .logo { font-size: 22px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
+    .logo span { color: #4ade80; }
+    nav a { color: #888; text-decoration: none; margin-left: 30px; font-size: 14px; }
+    nav a:hover { color: #fff; }
+    .nav-cta { background: #4ade80; color: #000 !important; padding: 8px 20px; border-radius: 6px; font-weight: 600; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 100px 20px 80px; max-width: 800px; margin: 0 auto; }
+    .badge { display: inline-block; background: #1a2e1a; color: #4ade80; padding: 4px 14px; border-radius: 20px; font-size: 13px; margin-bottom: 24px; border: 1px solid #2d4a2d; }
+    h1 { font-size: 56px; font-weight: 800; line-height: 1.1; color: #fff; margin-bottom: 20px; letter-spacing: -2px; }
+    h1 span { color: #4ade80; }
+    .subtitle { font-size: 20px; color: #888; line-height: 1.6; margin-bottom: 40px; max-width: 580px; margin-left: auto; margin-right: auto; }
+    .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: #4ade80; color: #000; padding: 14px 32px; border-radius: 8px; font-size: 16px; font-weight: 700; text-decoration: none; transition: opacity 0.2s; }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary { background: transparent; color: #fff; padding: 14px 32px; border-radius: 8px; font-size: 16px; font-weight: 600; text-decoration: none; border: 1px solid #333; transition: border-color 0.2s; }
+    .btn-secondary:hover { border-color: #666; }
+
+    /* Install */
+    .install-box { background: #111; border: 1px solid #222; border-radius: 12px; padding: 20px 30px; margin: 60px auto; max-width: 600px; text-align: left; }
+    .install-box p { color: #888; font-size: 13px; margin-bottom: 10px; }
+    .install-box code { font-family: 'Fira Code', monospace; font-size: 15px; color: #4ade80; }
+
+    /* Social proof */
+    .stats { display: flex; justify-content: center; gap: 60px; padding: 40px 20px; border-top: 1px solid #1e1e1e; border-bottom: 1px solid #1e1e1e; }
+    .stat-num { font-size: 32px; font-weight: 800; color: #fff; }
+    .stat-label { font-size: 13px; color: #666; margin-top: 4px; }
+
+    /* Features */
+    .features { padding: 80px 20px; max-width: 1100px; margin: 0 auto; }
+    .features h2 { text-align: center; font-size: 36px; font-weight: 700; color: #fff; margin-bottom: 60px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { background: #111; border: 1px solid #1e1e1e; border-radius: 12px; padding: 28px; }
+    .card-icon { font-size: 28px; margin-bottom: 16px; }
+    .card h3 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .card p { font-size: 14px; color: #666; line-height: 1.6; }
+
+    /* VS table */
+    .vs { padding: 80px 20px; max-width: 800px; margin: 0 auto; }
+    .vs h2 { text-align: center; font-size: 36px; font-weight: 700; color: #fff; margin-bottom: 40px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { padding: 14px 20px; text-align: left; font-size: 13px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+    td { padding: 16px 20px; border-top: 1px solid #1e1e1e; font-size: 15px; }
+    td:first-child { color: #888; }
+    .yes { color: #4ade80; font-weight: 600; }
+    .no { color: #555; }
+    .highlight-col { background: #0d1f0d; }
+
+    /* Pricing */
+    .pricing { padding: 80px 20px; max-width: 900px; margin: 0 auto; text-align: center; }
+    .pricing h2 { font-size: 36px; font-weight: 700; color: #fff; margin-bottom: 16px; }
+    .pricing p { color: #666; margin-bottom: 50px; }
+    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .plan { background: #111; border: 1px solid #1e1e1e; border-radius: 16px; padding: 36px; text-align: left; }
+    .plan.popular { border-color: #4ade80; }
+    .plan-badge { background: #4ade80; color: #000; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 16px; display: inline-block; }
+    .plan-name { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .plan-price { font-size: 42px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .plan-price span { font-size: 16px; font-weight: 400; color: #666; }
+    .plan-desc { color: #666; font-size: 14px; margin-bottom: 28px; }
+    .plan-features { list-style: none; margin-bottom: 32px; }
+    .plan-features li { padding: 8px 0; font-size: 14px; color: #ccc; border-bottom: 1px solid #1a1a1a; }
+    .plan-features li::before { content: "✓  "; color: #4ade80; font-weight: 700; }
+    .plan-btn { display: block; width: 100%; padding: 14px; border-radius: 8px; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; border: none; }
+    .plan-btn-free { background: #1a1a1a; color: #fff; }
+    .plan-btn-pro { background: #4ade80; color: #000; }
+
+    /* CTA */
+    .cta-section { text-align: center; padding: 80px 20px; border-top: 1px solid #1e1e1e; }
+    .cta-section h2 { font-size: 40px; font-weight: 800; color: #fff; margin-bottom: 16px; }
+    .cta-section p { color: #666; margin-bottom: 36px; font-size: 18px; }
+
+    /* Footer */
+    footer { text-align: center; padding: 30px; border-top: 1px solid #1e1e1e; color: #444; font-size: 13px; }
+
+    @media(max-width: 768px) {
+      nav { padding: 16px 20px; }
+      h1 { font-size: 36px; }
+      .grid { grid-template-columns: 1fr; }
+      .plans { grid-template-columns: 1fr; }
+      .stats { gap: 30px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">EVE <span>Code</span></div>
+  <div>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="https://docs.evecode.dev" target="_blank">Docs</a>
+    <a href="#pricing" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="badge">🔒 100% Private — Your code never leaves your machine</div>
+  <h1>AI coding assistant.<br><span>Zero cloud.</span></h1>
+  <p class="subtitle">EVE Code runs entirely on your machine. Use powerful AI models locally. No API keys. No data leaks. No subscriptions to OpenAI.</p>
+  <div class="hero-cta">
+    <a href="#pricing" class="btn-primary">Start Free →</a>
+    <a href="#features" class="btn-secondary">See how it works</a>
+  </div>
+  <div class="install-box">
+    <p>Install in 30 seconds</p>
+    <code>curl -fsSL https://evecode.dev/install.sh | sh</code>
+  </div>
+</section>
+
+<div class="stats">
+  <div>
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Local & Private</div>
+  </div>
+  <div>
+    <div class="stat-num">50+</div>
+    <div class="stat-label">AI Models Supported</div>
+  </div>
+  <div>
+    <div class="stat-num">0</div>
+    <div class="stat-label">Data Sent to Cloud</div>
+  </div>
+</div>
+
+<section class="features" id="features">
+  <h2>Everything you need. Nothing you don't.</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <h3>Private Knowledge Base</h3>
+      <p>Ingest your codebase, docs, and notes. EVE remembers everything locally using a vector database.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Any Model, Locally</h3>
+      <p>Works with Ollama, LM Studio, and any OpenAI-compatible server. Qwen, Llama, Mistral — your choice.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔒</div>
+      <h3>GDPR Compliant</h3>
+      <p>Your code stays on your machine. Perfect for companies under NDA or EU data regulations.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔌</div>
+      <h3>Works in Your Editor</h3>
+      <p>Integrates with Zed, VS Code, Windsurf, and any editor that supports OpenAI-compatible APIs.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🗄️</div>
+      <h3>RAG Built-in</h3>
+      <p>Ask questions about your codebase. Get answers grounded in your actual code, not hallucinations.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🚀</div>
+      <h3>One Command Install</h3>
+      <p>Single install script sets up everything: EVE server, Qdrant, Ollama. Works on Mac, Linux, Windows.</p>
+    </div>
+  </div>
+</section>
+
+<section class="vs">
+  <h2>EVE vs the rest</h2>
+  <table>
+    <tr>
+      <th></th>
+      <th>Cursor</th>
+      <th>GitHub Copilot</th>
+      <th class="highlight-col" style="color:#4ade80">EVE Code</th>
+    </tr>
+    <tr>
+      <td>Runs locally</td>
+      <td class="no">✗</td>
+      <td class="no">✗</td>
+      <td class="highlight-col yes">✓</td>
+    </tr>
+    <tr>
+      <td>Code sent to cloud</td>
+      <td class="no">Always</td>
+      <td class="no">Always</td>
+      <td class="highlight-col yes">Never</td>
+    </tr>
+    <tr>
+      <td>Private knowledge base</td>
+      <td class="no">✗</td>
+      <td class="no">✗</td>
+      <td class="highlight-col yes">✓</td>
+    </tr>
+    <tr>
+      <td>GDPR compliant</td>
+      <td class="no">✗</td>
+      <td class="no">✗</td>
+      <td class="highlight-col yes">✓</td>
+    </tr>
+    <tr>
+      <td>Works offline</td>
+      <td class="no">✗</td>
+      <td class="no">✗</td>
+      <td class="highlight-col yes">✓</td>
+    </tr>
+    <tr>
+      <td>Monthly cost</td>
+      <td>$20/mo</td>
+      <td>$10/mo</td>
+      <td class="highlight-col yes">$9/mo Pro</td>
+    </tr>
+  </table>
+</section>
+
+<section class="pricing" id="pricing">
+  <h2>Simple pricing</h2>
+  <p>Start free. Upgrade when you need more.</p>
+  <div class="plans">
+    <div class="plan">
+      <div class="plan-name">Free</div>
+      <div class="plan-price">$0</div>
+      <div class="plan-desc">Forever free, no credit card</div>
+      <ul class="plan-features">
+        <li>Local AI models (Ollama)</li>
+        <li>1 knowledge base</li>
+        <li>Zed / VS Code integration</li>
+        <li>Basic RAG search</li>
+        <li>Community support</li>
+      </ul>
+      <a href="https://evecode.dev/install.sh" class="plan-btn plan-btn-free">Download Free →</a>
+    </div>
+    <div class="plan popular">
+      <div class="plan-badge">MOST POPULAR</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">$9<span>/month</span></div>
+      <div class="plan-desc">For serious developers</div>
+      <ul class="plan-features">
+        <li>Everything in Free</li>
+        <li>Unlimited knowledge bases</li>
+        <li>Cloud model support (GLM, Qwen)</li>
+        <li>Priority support</li>
+        <li>Team sharing (coming soon)</li>
+        <li>License key for 3 devices</li>
+      </ul>
+      <a href="LEMON_SQUEEZY_URL" class="plan-btn plan-btn-pro" id="pro-btn">Get Pro →</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Your code. Your AI. Your rules.</h2>
+  <p>Join developers who refuse to send their code to someone else's server.</p>
+  <a href="#pricing" class="btn-primary">Start for Free →</a>
+</section>
+
+<footer>
+  <p>© 2026 EVE Code. Made for developers who value privacy.</p>
+</footer>
+
+</body>
+</html>
